@@ -1,7 +1,7 @@
 newPackage(
     "PrebuiltExamplesOfRationalFourfolds",
-    Version => "2.0",
-    Date => "November 24, 2026",
+    Version => "2.1",
+    Date => "December 13 2026",
     Headline => "Some prebuilt examples of rational fourfolds",
     Authors => {{Name => "Giovanni Staglianò", Email => "giovanni.stagliano@unict.it"}},
     PackageImports => {"SpecialFanoFourfolds"},
@@ -12,9 +12,13 @@ newPackage(
     Reload => false
 );
 
-if SpecialFanoFourfolds.Options.Version < "2.8.1" then error "the package SpecialFanoFourfolds is outdated (required version 2.8.1 or newer); see updatePackage";
+if SpecialFanoFourfolds.Options.Version < "2.8.2" then (
+    msg := "the package SpecialFanoFourfolds is outdated (required version 2.8.2 or newer); see updatePackage";
+    << msg << endl;
+    error msg;
+);
 
-export{"associatedCastelnuovoSurface'","doubleCover"};
+export{"associatedCastelnuovoSurface'"};
 
 << "-- warning: PrebuiltExamplesOfRationalFourfolds is deprecated; its examples are now taken from the local examples archive of SpecialFanoFourfolds (see localExamplesArchive)" << endl;
 
@@ -27,7 +31,7 @@ prebuiltExampleOfRationalFourfold (String,ZZ) := (str,i) -> (
 );
 
 importFrom_SpecialFanoFourfolds {"WeightedSurfaceAssociatedToRationalFourfold","SurfaceAssociatedToRationalFourfold","HodgeSpecialSurface","recognize","availableExamples"};
-doubleCover = method(Options => {Verify => true});
+
 doubleCover WeightedSurfaceAssociatedToRationalFourfold := doubleCover SurfaceAssociatedToRationalFourfold := o -> U -> (
     if U.cache#?"DoubleCoverDefinedByCanonicalDivisor" then return U.cache#"DoubleCoverDefinedByCanonicalDivisor";
     X := U.cache#"Hodge-special fourfold";
@@ -232,4 +236,4 @@ exampleOfRationalGushelMukaiFourfold = memoize(i -> (
 
 beginDocumentation()
 document {Key => PrebuiltExamplesOfRationalFourfolds, Headline => "A package for explicit examples of rational fourfolds"}
-undocumented {associatedCastelnuovoSurface',doubleCover};
+undocumented {associatedCastelnuovoSurface'};
